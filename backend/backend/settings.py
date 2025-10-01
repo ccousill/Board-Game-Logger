@@ -76,16 +76,6 @@ WSGI_APPLICATION = 'backend.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
-DATABASES = {
-    "default": {
-        "ENGINE": "djongo",
-        "NAME": "board_game_logger",
-        "CLIENT": {
-            "host": "mongodb://localhost:27017",
-        },
-    }
-}
-
 
 # Password validation
 # https://docs.djangoproject.com/en/5.2/ref/settings/#auth-password-validators
@@ -134,6 +124,5 @@ from mongoengine import connect
 
 connect(
     db='board_game_logger',
-    host='localhost',
-    port=27017
+    host='mongodb://localhost:27017/board_game_logger'
 )

@@ -8,6 +8,9 @@ class PlayerSerializer(serializers.Serializer):
     games_won = serializers.IntegerField()
     games_played = serializers.IntegerField()
 
+    def create(self, validated_data):
+        return Player(**validated_data).save()
+
 class GameSerializer(serializers.Serializer):
     id = serializers.CharField(read_only=True)
     name = serializers.CharField()

@@ -11,4 +11,4 @@ class Game(Document):
     name = StringField(required=True)
     date_played = DateTimeField(default=datetime.datetime.utcnow)
     winner = StringField()
-    scores = StringField()  # You could make this a JSONField
+    scores = StringField()

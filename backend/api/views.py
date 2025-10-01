@@ -13,6 +13,6 @@ class PlayerList(APIView):
     def post(self, request):
         serializer = PlayerSerializer(data=request.data)
         if serializer.is_valid():
-            player = Player(**serializer.validated_data).save()
-            return Response(PlayerSerializer(player).data, status=201)
+            serializer.save()
+            return Response(serializer.data, status=201)
         return Response(serializer.errors, status=400)
